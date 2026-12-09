@@ -148,11 +148,11 @@ const Header = () => {
   };
 
   return (
-    <header className=" lg:px-0 px-2 w-full  lg:py-3 py-3  flex-col items-center gap-1 justify-center top-0 left-1/2 -translate-x-1/2 flex fixed z-999 overflow-hidden">
+    <header className=" lg:px-0 px-2 w-full  lg:py-3 py-3  flex-col items-center gap-1 justify-center top-0 left-1/2 -translate-x-1/2 flex fixed z-999">
       {/* We keep the menu in the DOM always, but handle visibility with GSAP */}
 
       {/* main menu */}
-      <div className="actay p-1  cursor-pointer lg:w-sm md:w-md 2xl:w-md w-full   rounded-1xl lg:px-3 px-2  overflow-hidden bg-[#201D1D] flex items-center justify-between">
+      <div className="relative actay p-1  cursor-pointer lg:w-sm md:w-md 2xl:w-md w-full   rounded-1xl lg:px-3 px-2  overflow-hidden bg-[#201D1D] flex items-center justify-between">
         <div className=" h-full flex items-center  justify-start gap-1 text-white">
           <div
             onClick={() => {
@@ -199,7 +199,7 @@ const Header = () => {
 
       {/* offer anything say something client */}
 
-      <div className="relative lg:opacity-100 xl:opacity-100 sm:opacity-100  md:opacity-100 2xl:opacity-100 opacity-0   w-fit overflow-hidden   bg-[#A0FD62]">
+      <div className="relative lg:opacity-100 xl:opacity-100 sm:opacity-0  md:opacity-0 2xl:opacity-100 opacity-0   w-fit overflow-hidden   bg-[#A0FD62]">
         {/* Width determine karne ke liye sirf 3 items */}
         <div className="flex invisible">
           {textobj.slice(0, 3).map((elem, index) => (
@@ -233,7 +233,7 @@ const Header = () => {
 
       <div
         ref={menuRef}
-        className=" lg:w-sm w-full  lg:py-5 md:py-10 py-4  overflow-hidden grid grid-cols-1  rounded-1xl bg-[#201D1D]"
+        className="sm:absolute absolute lg:relative z-99 lg:top-0 top-15 sm:top-16  lg:w-sm w-full lg:py-5 md:py-10 py-4   grid grid-cols-1  rounded-1xl bg-[#201D1D]"
       >
         <div className="flex justify-center  h-full w-full items-center gap-3  flex-col">
           {obj.map((elem, index) => {
