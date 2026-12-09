@@ -233,7 +233,7 @@ const Header = () => {
 
       <div
         ref={menuRef}
-        className="sm:absolute absolute lg:relative z-99 lg:top-0 top-15 sm:top-16  lg:w-sm w-full lg:py-5 md:py-10 py-4   grid grid-cols-1  rounded-1xl bg-[#201D1D]"
+        className="sm:absolute absolute lg:relative xl:relative 2xl:relative z-99 lg:top-0 top-15 sm:top-16  lg:w-sm w-full lg:py-5 md:py-10 py-4   grid grid-cols-1  rounded-1xl bg-[#201D1D]"
       >
         <div className="flex justify-center  h-full w-full items-center gap-3  flex-col">
           {obj.map((elem, index) => {
