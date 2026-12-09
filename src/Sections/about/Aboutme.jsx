@@ -17,7 +17,7 @@ const Aboutme = () => {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: "top +=20%",
+          start: "top +=14%",
           end: "+=500%",
           scrub: true,
           pin: true,
@@ -132,9 +132,9 @@ const Aboutme = () => {
           </h4>
           <div
             ref={paraRef}
-            className="h-fit flex items-center justify-start text-center lg:px-20 px-1 xl:px-8 md:px-8 absolute lg:top-55 xl:top-70 md:top-48 top-23 left-0 w-full opacity-0"
+            className="h-fit flex items-center justify-start text-center lg:px-20 px-1 xl:px-12 md:px-8 absolute lg:top-55 xl:top-65 md:top-48 top-23 left-0 w-full opacity-0"
           >
-            <h4 className="actay lg:text-[1.6vw] md:text-sm xl:text-xl  text-[2.3vw] 2xl:text-2xl">
+            <h4 className="actay lg:text-[1.6vw] md:text-sm xl:text-1xl text-[2.3vw] 2xl:text-2xl">
               Hi! I'm Muhammad Hunain, a Web Designer and Web Developer from
               Karachi, Pakistan. I specialize in creating interactive, visually
               appealing websites using ReactJS, GSAP, Framer Motion, and other

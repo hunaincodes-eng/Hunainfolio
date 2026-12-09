@@ -12,16 +12,26 @@ import TechStack from "./Sections/skills/TechStack.jsx";
 import Loader from "./Components/Loader.jsx";
 import Impactfulldesign from "./Sections/about/ImpactfulDesign.jsx";
 import LandingHero from "./Sections/home/LandingHero.jsx";
+import Aboutme from "./Sections/about/Aboutme.jsx";
+import Dotbackground from "./Components/Dotbackground.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <SmoothScrolling>
       <BrowserRouter>
-        <Loader />
+      <Dotbackground/>
+      <div className="relative z-99">
+    <Loader />
         <Chilli />
         <Header />
         <App />
+       
+
         <Footer />
+
+      </div>
+        
+    
       </BrowserRouter>
     </SmoothScrolling>
   </StrictMode>,
