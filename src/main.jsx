@@ -4,7 +4,6 @@ import "./index.css";
 import App from "./App.jsx";
 import SmoothScrolling from "./hooks/SmoothScrolling.jsx";
 import { BrowserRouter } from "react-router-dom";
-// import Navbar from './Components/Navbar.jsx'
 import Chilli from "./Components/Chilli.jsx";
 import Footer from "./Components/Footer.jsx";
 import Header from "./Components/Header.jsx";
@@ -14,6 +13,7 @@ import Impactfulldesign from "./Sections/about/ImpactfulDesign.jsx";
 import LandingHero from "./Sections/home/LandingHero.jsx";
 import Aboutme from "./Sections/about/Aboutme.jsx";
 import Dotbackground from "./Components/Dotbackground.jsx";
+import Mousemove from "./Components/Mousemove.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -22,11 +22,10 @@ createRoot(document.getElementById("root")).render(
       <Dotbackground/>
       <div className="relative z-99">
     <Loader />
-        {/* <Chilli /> */}
-        {/* <Header /> */}
+    <Mousemove/>
+        <Chilli />
+        <Header />
         <App />
-       
-
         <Footer />
 
       </div>
