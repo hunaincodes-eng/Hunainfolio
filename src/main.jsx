@@ -22,8 +22,8 @@ createRoot(document.getElementById("root")).render(
       <Dotbackground/>
       <div className="relative z-99">
     <Loader />
-        <Chilli />
-        <Header />
+        {/* <Chilli /> */}
+        {/* <Header /> */}
         <App />
        
 
