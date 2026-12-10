@@ -48,16 +48,14 @@ html {
 }
 
 @font-face {
-  font-family:"Kind" ;
-  src: url(../public/Assets/Fonts/Kind.otf);
-
-}
-
-.Kind{
   font-family: "Kind";
-  
+  src: url("/assets/Fonts/Kind.ttf") format("woff");
+  font-display: swap;
 }
 
+.Kind {
+  font-family: "Kind";
+}
 
 
 @font-face {
