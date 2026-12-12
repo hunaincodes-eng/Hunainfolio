@@ -14,6 +14,7 @@ import LandingHero from "./Sections/home/LandingHero.jsx";
 import Aboutme from "./Sections/about/Aboutme.jsx";
 import Dotbackground from "./Components/Dotbackground.jsx";
 import Mousemove from "./Components/Mousemove.jsx";
+import OurClients from "./Sections/about/OurClients.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -21,12 +22,14 @@ createRoot(document.getElementById("root")).render(
       <BrowserRouter>
       <Dotbackground/>
       <div className="relative z-99">
-    <Loader />
-    <Mousemove/>
-        <Chilli />
-        <Header />
-        <App />
-        <Footer />
+    {/* <Loader /> */}
+    {/* <Mousemove/> */}
+        {/* <Chilli /> */}
+        {/* <Header /> */}
+        {/* <App /> */}
+        <div className="h-screen w-full bg-blue-200"></div>
+      <OurClients />
+        <div className="h-screen w-full bg-blue-200"></div>
 
       </div>
         

@@ -18,7 +18,7 @@ const Githubstatic = () => {
     rounded-xl"
       >
         <img
-          src="https://ghchart.rshah.org/hunain-dev"
+          src="https://github.com/hunaincodes-eng"
           alt="GitHub Contributions"
           width={500}
           height={400}
