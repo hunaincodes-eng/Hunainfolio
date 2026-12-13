@@ -19,7 +19,7 @@ const Awards = () => {
         {data.map((elem, index) => (
           <div
             key={index}
-            className="lg:h-[60vh] relative group"
+            className="lg:h-[60vh] h-44 relative group"
           >
             <img
               src={elem.cardimg}

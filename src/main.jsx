@@ -16,6 +16,7 @@ import Dotbackground from "./Components/Dotbackground.jsx";
 import Mousemove from "./Components/Mousemove.jsx";
 import OurClients from "./Sections/about/OurClients.jsx";
 import Githubstatic from "./Sections/projects/Githubstatic.jsx";
+import Ourservices from "./Sections/services/OurServices.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

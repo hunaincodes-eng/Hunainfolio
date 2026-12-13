@@ -2,15 +2,15 @@
 
 const Ourservices = () => {
   return (
-    <div  id="services" className="w-full lg:mt-[8vh] mt-[8vh] h-full relative bg-[#689D48]">
+    <div  id="services" className="w-full lg:mt-[8vh] mt-[8vh] h-full relative bg-[#457527]">
 
       {/* Top Section */}
-      <div className="w-full  px-[1vw] text-center">
-        <h2 className="Impacted font-medium lg:text-[12vw] md:text-[14vw] text-5xl lg:leading-[12vw] uppercase text-white">
-          Our Services,
+      <div className="w-full lg:pb-17 pb-9 lg:py-0 py-4  px-[1vw] text-center">
+        <h2 className="Morganites  lg:text-[15vw] md:text-[14vw] text-6xl lg:leading-[15vw] uppercase text-white">
+          Our Services,WHAT I OFFER,  
         </h2>
-        <h2 className="Impacted font-medium lg:text-[13vw] text-5xl lg:leading-[12vw] md:leading-[12vw] md:text-[13vw] leading-12 uppercase text-white">
-          WHAT I OFFER, & WHY CHOOSE ME
+        <h2 className="Morganites h-full  lg:text-[15vw] text-7xl lg:leading-[4vw] md:leading-[12vw] md:text-[13vw] leading-6 uppercase text-white">
+      <br />WHY CHOOSE ME
         </h2>
       </div>
 

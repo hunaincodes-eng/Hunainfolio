@@ -116,7 +116,7 @@ const cards = [
         classname="Satoshi w-full font-medium lg:text-3xl xl:text-3xl text-2xl md:text-3xl text-center mt-7"
       />
 
-      <div className="cardsection relative mt-8 flex justify-start items-center gap-8 h-full w-full">
+      <div className="cardsection relative mt-8 flex justify-start items-center lg:gap-8 h-full w-full">
         <div
           ref={trackRef}
           onPointerDown={handlePointerDown}
@@ -130,7 +130,7 @@ const cards = [
             scrollbarWidth: "none",
             touchAction: "pan-y",
           }}
-          className="py-23 pb-30  px-5 w-full flex gap-6 overflow-x-auto overflow-y-hidden justify-start items-center"
+          className="lg:py-23 py-12 lg:pb-30 pb-18  px-5 w-full flex gap-6 overflow-x-auto overflow-y-hidden justify-start items-center"
         >
           {/* Duplicate Cards */}
 
@@ -138,7 +138,7 @@ const cards = [
 {allCards.map((client, index) => (
   <div
     key={index}
-    className={`relative shadow-[7px_12px_0px_0px_rgba(0,0,0,0.8)]  overflow-hidden py-5 pb-6 max-w-[26%] shrink-0 rounded-3xl  p-4 gap-7 flex flex-col justify-between ${client.style}`}
+    className={`relative shadow-[7px_12px_0px_0px_rgba(0,0,0,0.8)]  overflow-hidden py-5 pb-6 lg:max-w-[26%] max-w-[76%] shrink-0 rounded-3xl  p-4 gap-7 flex flex-col justify-between ${client.style}`}
   >
         <div>
       <h3 className="Lost text-lg">
@@ -149,7 +149,7 @@ const cards = [
         Client
       </p>
     </div>
-    <p className="text-lg w-full actay">
+    <p className="lg:text-lg text-sm w-full actay">
       "{client.description}"
     </p>
 
