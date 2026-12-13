@@ -4,11 +4,11 @@ import Textanimation from "../../Components/Ui/Textaniamtion";
 const Awards = () => {
   const data = [
     {
-      cardimg: "assets/images/winning.webp",
+      cardimg: "assets/images/certification.webp",
     },
   ];
   return (
-    <div className="lg:h-screen lg:mt-4 mt-7 md:mt-20  w-full flex flex-col items-center justify-center lg:px-8 px-1">
+    <div className="pb-5 lg:mt-12 mt-7 md:mt-20   w-full flex flex-col items-center justify-center lg:px-8 px-1">
       <h2 className="text-center">
         <Textanimation
           text="1st Runner-Up in Web Design | Techwiz Pakistan Web Design Competition"
@@ -19,16 +19,15 @@ const Awards = () => {
         {data.map((elem, index) => (
           <div
             key={index}
-            className="overflow-hidden rounded-xl shadow-lg  lg:h-[70vh] relative group"
+            className="lg:h-[60vh] relative group"
           >
-            {/* Image default grayscale/opacity */}
             <img
               src={elem.cardimg}
-              alt="Certificatinpm run dev"
+              alt="Certification"
               loading="lazy"
               height={500}
               width={500}
-              className="w-full h-full object-cover object-center grayscale brightness-50 transition-all duration-500 ease-in-out group-hover:grayscale-0 group-hover:brightness-100"
+              className="w-full shadow-[7px_13px_0px_0px_rgba(0,0,0,0.8)] h-full object-cover object-center border-3 rounded-2xl "
 
             />
 

@@ -9,7 +9,6 @@ import React, {
 
 import MoreProofsSection from "./MoreProofsSection";
 import Awards from "./Awards";
-import Githubstatic from "./Githubstatic";
 import Faqs from "../../Components/Ui/Common/Faqs";
 import Textanimation from "../../Components/Ui/Textaniamtion";
 
@@ -109,8 +108,6 @@ const Projects = () => {
       <MoreProofsSection />
       <Faqs />
       <Awards />
-      <Githubstatic />
-
     </div>
   );
 };

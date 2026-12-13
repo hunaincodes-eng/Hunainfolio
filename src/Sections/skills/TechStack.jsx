@@ -8,13 +8,13 @@ const TechStack = () => {
     { text: "Html" },
     { text: "Css" },
     { text: "Javascript" },
-    { text: "Reactjs" },
-    { text: "Nextjs" },
+    { text: "React-js" },
+    { text: "Next-js" },
     { text: "Gsap" },
     { text: "Locomotive" },
     { text: "Tailwind" },
-    { text: "Threejs" },
-    { text: "R3F" },
+    { text: "Three-js" },
+    { text: "React/fiber" },
   ];
 
   return (
@@ -28,7 +28,7 @@ const TechStack = () => {
     return (
   <motion.h1
   key={index}
-  className="techskills  Satoshi cursor-pointer text-center border border-black  hover:bg-black hover:text-white  h-fit w-fit xl:px-12 px-9 lg:px-11 py-1 uppercase rounded-4xl xl:text-sm lg:text-sm text-[2vw] md:py-2"
+  className="techskills  Lost cursor-pointer text-center border border-black  hover:bg-black hover:text-white  h-fit w-fit xl:px-12 px-9 lg:px-11 py-1 uppercase rounded-4xl xl:text-sm lg:text-sm text-[2vw] md:py-2"
   drag
   dragElastic={0.2}
   dragMomentum={true}

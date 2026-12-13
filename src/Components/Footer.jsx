@@ -158,7 +158,7 @@ const Footer = () => {
   return (
     <footer className="h-fit w-full lg:px-3">
 
-      <div className="w-full lg:px-4 px-1 py-3 grid mb-13 lg:grid-cols-2">
+      <div className="w-full lg:px-4 px-1 py-3 grid mb-10  lg:grid-cols-2">
 
         <div className="h-full w-full flex items-start lg:gap-12 gap-8 md:gap-5 justify-center flex-col">
 

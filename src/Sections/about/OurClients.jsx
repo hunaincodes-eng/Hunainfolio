@@ -25,7 +25,7 @@ const cards = [
     name: "Usman Khan",
     description: "The creativity was beyond expectations. They transformed our vision into something truly remarkable.",
 
-    style: "-translate-y-12  bg-orange-600 border-2 film-grain",
+    style: "-translate-y-12 rotate-3 bg-orange-600 border-2 film-grain",
     },
     {
     name: "Murtaza",
@@ -110,7 +110,7 @@ const cards = [
   };
 
   return (
-    <section className="w-full">
+    <section className="w-full mt-3">
       <Textanimation
         text="Kinds word from clients"
         classname="Satoshi w-full font-medium lg:text-3xl xl:text-3xl text-2xl md:text-3xl text-center mt-7"
@@ -130,7 +130,7 @@ const cards = [
             scrollbarWidth: "none",
             touchAction: "pan-y",
           }}
-          className="py-23 pb-30 px-5 w-full flex gap-6 overflow-x-auto overflow-y-hidden justify-start items-center"
+          className="py-23 pb-30  px-5 w-full flex gap-6 overflow-x-auto overflow-y-hidden justify-start items-center"
         >
           {/* Duplicate Cards */}
 
