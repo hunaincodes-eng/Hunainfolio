@@ -7,15 +7,10 @@ import { BrowserRouter } from "react-router-dom";
 import Chilli from "./Components/Chilli.jsx";
 import Footer from "./Components/Footer.jsx";
 import Header from "./Components/Header.jsx";
-import TechStack from "./Sections/skills/TechStack.jsx";
 import Loader from "./Components/Loader.jsx";
-import Impactfulldesign from "./Sections/about/ImpactfulDesign.jsx";
 import LandingHero from "./Sections/home/LandingHero.jsx";
-import Aboutme from "./Sections/about/Aboutme.jsx";
 import Dotbackground from "./Components/Dotbackground.jsx";
 import Mousemove from "./Components/Mousemove.jsx";
-import OurClients from "./Sections/about/OurClients.jsx";
-import Githubstatic from "./Sections/projects/Githubstatic.jsx";
 import Ourservices from "./Sections/services/OurServices.jsx";
 
 createRoot(document.getElementById("root")).render(
@@ -24,15 +19,13 @@ createRoot(document.getElementById("root")).render(
       <BrowserRouter>
       <Dotbackground/>
       <div className="relative z-99">
-    {/* <Loader /> */}
-    {/* <Mousemove/> */}
-        {/* <Chilli /> */}
+    <Loader />
+    <Mousemove/>
+        <Chilli />
         <Header />
         <App />
-        <Footer/>
+      <Footer/>
       </div>
-        
-    
       </BrowserRouter>
     </SmoothScrolling>
   </StrictMode>

@@ -8,18 +8,18 @@ const Awards = () => {
     },
   ];
   return (
-    <div className="pb-5 lg:mt-12 mt-7 md:mt-20   w-full flex flex-col items-center justify-center lg:px-8 px-1">
+    <section className="pb-5 lg:mt-12 mt-7 md:mt-20   w-full flex flex-col items-center justify-center lg:px-8 px-1">
       <h2 className="text-center">
         <Textanimation
           text="1st Runner-Up in Web Design | Techwiz Pakistan Web Design Competition"
-          classname="Satoshis lg:text-[2.3vw] md:text-3xl text-lg"
+          classname="Satoshis lg:text-2xl xl:text-2xl md:text-1xl 2xl:text-3xl text-lg"
         />
       </h2>
-    <div className="flex justify-center w-full gap-8 flex-wrap lg:py-10 py-4 ">
+    <div className="flex  justify-center w-full gap-8 flex-wrap lg:py-10 py-4 ">
         {data.map((elem, index) => (
           <div
             key={index}
-            className="lg:h-[60vh] h-44 relative group"
+            className="xl:h-[60vh] md:h-[50vh]  lg:h-[56vh]  2xl:h-[66vh] h-44 relative group"
           >
             <img
               src={elem.cardimg}
@@ -36,7 +36,7 @@ const Awards = () => {
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 
