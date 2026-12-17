@@ -49,7 +49,6 @@ const Footer = () => {
           scrollTrigger: {
             trigger: containerRef.current,
             start: "top 85%",
-            markers:true,
             toggleActions: "play none none none",
             once: true,
           },
