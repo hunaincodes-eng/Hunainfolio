@@ -6,35 +6,34 @@ import glsl from 'vite-plugin-glsl'
 
 export default defineConfig({
   plugins: [
-    glsl(),
-    tailwindcss(),
     react(),
+    tailwindcss(),
+    glsl(),
   ],
 
   build: {
+    sourcemap: false,
+
     rollupOptions: {
       output: {
-      manualChunks(id) {
-  if (id.includes('/node_modules/@react-three/drei/')) {
-    return 'drei'
-  }
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return
 
-  if (id.includes('/node_modules/@react-three/fiber/')) {
-    return 'fiber'
-  }
+          if (
+            id.includes('@react-three/') ||
+            id.includes('/three/')
+          ) {
+            return 'three-vendor'
+          }
 
-  if (id.includes('/node_modules/three/')) {
-    return 'three'
-  }
+          if (id.includes('gsap')) {
+            return 'gsap'
+          }
 
-  if (id.includes('/node_modules/gsap/')) {
-    return 'gsap'
-  }
-
-  if (id.includes('/node_modules/framer-motion/')) {
-    return 'framer-motion'
-  }
-}
+          if (id.includes('framer-motion')) {
+            return 'framer-motion'
+          }
+        },
       },
     },
   },

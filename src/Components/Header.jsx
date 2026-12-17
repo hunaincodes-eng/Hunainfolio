@@ -257,27 +257,9 @@ const Header = () => {
           })}
         </div>
 
-        {/* <div className="resume-section h-full pt-10 text-white  ">
-          <div 
-          className=" w-full lg:px-10 px-5 md:px-20">
-            <img
-              src="/assets/images/hunain.webp"
-              loading="lazy"
-              className="h-full  w-full object-cover"
-              alt=""
-            />
-          </div>
-          <div className="h-fit w-full mt-3 flex items-center justify-center gap-1">
-            <Textanimation
-              text="Resume"
-              classname="actay lg:text-[1.3vw] xl:text-1xl md:text-3xl 2xl:text-md text-center"
-            />
-            <FaLocationArrow className="text-white  2xl:text-sm xl:text-[1.3vw] lg:text-[1.5vw] text-1xl md:text-2xl  " />
-          </div>
-        </div> */}
+       
       </div>
 
-      {/* menu bar open */}
     </header>
   );
 };

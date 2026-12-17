@@ -93,8 +93,10 @@ const Aboutme = () => {
       );
     }, sectionRef);
 
-    return () => ctx.revert();
-  }, []);
+return () => {
+  mm.revert();
+  ctx.revert();
+};  }, []);
   return (
     <div ref={sectionRef} className="lg:pb-6 xl:pb-24 pb-20   text-white w-full">
       <div className="h-full w-full">

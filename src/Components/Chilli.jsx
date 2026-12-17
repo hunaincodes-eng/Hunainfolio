@@ -1,67 +1,111 @@
-import { useEffect, useRef } from "react"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-import chilliwaling from "../../public/assets/Videos/Chilliman.webm"
-gsap.registerPlugin(ScrollTrigger)
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import chilliwaling from "../../public/assets/Videos/Chilliman.webm";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const Chilli = () => {
-  const imgRef = useRef(null)
+  const sectionRef = useRef(null);
+  const animationRef = useRef(null);
+  const videoRef = useRef(null);
 
   useEffect(() => {
-    // Initial position - off screen to the right
-    gsap.set(imgRef.current, {
-      x:1200,
-      opacity: 0
-    });
+    const section = sectionRef.current;
+    const animation = animationRef.current;
+    const video = videoRef.current;
 
-    // Entrance animation with delay
-    gsap.to(imgRef.current, {
-      x: 0,
-      opacity: 1,
-      delay: 2, // 3 second delay after page load
-      duration: 4,
-      ease: "power2.out"
-    });
+    if (!section || !animation) return;
 
-    // Scroll animation
-    var tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: "body",
-        start: "top top",
-end: "bottom+=4000",
-        scrub:25,
+    const ctx = gsap.context(() => {
+      // Initial state
+      gsap.set(section, {
+        autoAlpha: 0,
+      });
+
+      gsap.set(animation, {
+        xPercent: 120,
+        rotation: 0,
+      });
+
+      // Entrance animation
+      const entrance = gsap.timeline({
+        delay: 2,
+      });
+
+      entrance.to(section, {
+        autoAlpha: 1,
+        duration: 0.5,
+        ease: "power2.out",
+      });
+
+      entrance.to(
+        animation,
+        {
+          xPercent: 0,
+          duration: 3,
+          ease: "power2.out",
+        },
+        "<"
+      );
+
+      // Scroll animation
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 3,
+          invalidateOnRefresh: true,
+        },
+      })
+        .to(animation, {
+          xPercent: -120,
+          rotation: 0,
+          ease: "none",
+        })
+        .to(animation, {
+          xPercent: 0,
+          rotation: 370,
+          ease: "none",
+        });
+    }, section);
+
+    return () => {
+      ctx.revert();
+
+      if (video) {
+        video.pause();
+        video.removeAttribute("src");
+        video.load();
       }
-    });
-    
-    tl.to(imgRef.current, {
-      x:-1200,
-      rotate: 0,
-    })
-
-    tl.to(imgRef.current, {
-      x: 0,
-      rotate:370,
-    })
-
-
-  }, [])    
+    };
+  }, []);
 
   return (
-    <div className="chilliman  lg:opacity-100 opacity-0 w-fit fixed bottom-0 right-0 z-6 h-[25vh] w-[7%] sm:w-[10%] md:w-[14%] md:h-[20vh] flex items-end justify-end z-9999">
-    <video
-    poster="preview.webp"
-    loading="lazy"
-    autoPlay 
-    loop 
-    muted
-      ref={imgRef}
-    src={chilliwaling}
-      alt=""
-      className="h-full mix-blend-multiply  object-contain"
-    />
-  </div>
-  
-  )
-}
+    <section
+      ref={sectionRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed bottom-0 right-0 z-[9999] flex h-[25vh] w-[7%] items-end justify-end overflow-visible opacity-0 sm:w-[10%] md:h-[20vh] md:w-[14%]"
+    >
+      <div
+        ref={animationRef}
+        className="h-full w-full"
+      >
+        <video
+          ref={videoRef}
+          src={chilliwaling}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="none"
+          className="h-full w-full object-contain mix-blend-multiply"
+        />
+      </div>
+    </section>
+  );
+};
 
-export default Chilli
+export default Chilli;

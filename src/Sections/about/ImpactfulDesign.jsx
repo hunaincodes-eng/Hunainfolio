@@ -15,17 +15,19 @@ const Impactfulldesign = () => {
   
         {/* Astronaut Image (No separate component now) */}
         <div className="pointer-events-none absolute top-1/2 left-1/2 z-[7]  w-full -translate-x-1/2 -translate-y-1/2 overflow-hidden flex items-center justify-center">
-        <img
+<img
   src="/assets/images/astronuat.webp"
-  
-  alt="Astronaut"
+  alt="Astronaut floating in space"
   loading="lazy"
+  decoding="async"
+  width="800"
+  height="800"
   className="
     object-contain object-center animate-float
-    w-100        /* 📱 Mobile */
-    sm:w-56     /* 📱 Tablet */
-    md:w-200    
-    lg:w-125    
+    w-100
+    sm:w-56
+    md:w-200
+    lg:w-125
     xl:w-170
     h-auto
   "

@@ -37,7 +37,12 @@ const cards = [
 ];
   const allCards = [...cards, ...cards];
 
+  const prefersReducedMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+);
+
   useEffect(() => {
+
     const track = trackRef.current;
     if (!track) return;
 
@@ -46,7 +51,7 @@ const cards = [
       if (!distance) return;
 
       if (!isDragging.current) {
-        targetX.current += 0.3;
+        targetX.current += 1.0;
       }
 
       // Smooth interpolation
@@ -65,6 +70,9 @@ const cards = [
 
       track.scrollLeft = currentX.current;
     };
+
+    
+    if (prefersReducedMotion.matches) return;
 
     gsap.ticker.add(ticker);
 

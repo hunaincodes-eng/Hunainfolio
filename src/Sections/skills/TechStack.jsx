@@ -1,9 +1,8 @@
-import { motion } from "framer-motion";
-import { useRef } from "react";
+
+import { memo, useRef } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import Textanimation from "../../Components/Ui/Textaniamtion";
 
-const TechStack = () => {
-  const constraintsRef = useRef(null);
   const textphyscis = [
     { text: "Html" },
     { text: "Css" },
@@ -17,14 +16,28 @@ const TechStack = () => {
     { text: "React/fiber" },
   ];
 
-  return (
-    <div id="stack" className="myskills lg:mt-[13vh] mt-9 w-full md:px-2 px-0   text-center">
-      <Textanimation  text="My Skills" classname="Satoshi font-medium lg:text-[3vw] md:text-[6vw]  text-3xl text-[#242627] mb-6"/>
+const TechStack = () => {
+  const constraintsRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
 
-      <div
-  ref={constraintsRef}
-  className="relative w-full lg:px-2  xl:px-20  lg:pb-5 grid xl:grid-cols-5 lg:grid-cols-5 grid-cols-3 md:grid-cols-4  lg:gap-11 gap-5 md:gap-5 ">
-  {textphyscis.map((elem, index) => {
+  return (
+    <section
+      id="stack"
+      aria-labelledby="stack-title"
+      className="myskills lg:mt-[13vh] mt-9 w-full md:px-2 px-0 text-center"
+    >
+      <h2
+        id="stack-title"
+        className="Satoshi font-medium lg:text-[3vw] md:text-[6vw] text-3xl text-[#242627] mb-6"
+      >
+        <Textanimation text="My Skills" />
+      </h2>
+
+      <ul
+        ref={constraintsRef}
+        className="relative w-full lg:px-2 xl:px-20 lg:pb-5 grid xl:grid-cols-5 lg:grid-cols-5 grid-cols-3 md:grid-cols-4 lg:gap-11 gap-5 md:gap-5"
+      >
+        {textphyscis.map((elem, index) => {
     return (
   <motion.h1
   key={index}
@@ -43,11 +56,9 @@ const TechStack = () => {
 </motion.h1>
     );
   })}
-</div>
-    
-
-    </div>
+      </ul>
+    </section>
   );
 };
 
-export default TechStack;
+export default memo(TechStack);

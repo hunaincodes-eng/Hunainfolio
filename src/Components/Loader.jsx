@@ -1,5 +1,4 @@
 import React, { useEffect } from 'react'
-import hi from "../../public/assets/images/hi.png"
 import gsap from 'gsap'
 
 const Loader = () => {
@@ -15,15 +14,6 @@ const Loader = () => {
             duration: 0.7,
             ease: "power2.inOut"
         })
-        
-        tl.to(".loader-hand", {
-            y: 30,
-            opacity: 0,
-
-            duration: 0.7,
-            ease: "power2.inOut"
-        })
-        
         tl.to(".loader", {
             x:"-100%",
     duration: 2,
@@ -46,11 +36,6 @@ const Loader = () => {
                 Hey
             </h2>
 
-            <img
-                src={hi}
-                alt=""
-                className='loader-hand w-14'
-            />
         </div>
     )
 }

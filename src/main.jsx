@@ -11,7 +11,7 @@ import Loader from "./Components/Loader.jsx";
 import LandingHero from "./Sections/home/LandingHero.jsx";
 import Dotbackground from "./Components/Dotbackground.jsx";
 import Mousemove from "./Components/Mousemove.jsx";
-import Ourservices from "./Sections/services/OurServices.jsx";
+import Projects from "./Sections/projects/Projects.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>

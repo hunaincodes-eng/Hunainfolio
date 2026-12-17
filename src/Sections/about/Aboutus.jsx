@@ -9,7 +9,6 @@ const Aboutus = () => {
       <div className='pt-7 pb-6 lg:pb-10 xl:pb-12 md:pb-25 mt-8 w-full bg-[#4C00FF] overflow-hidden'>
       <Aboutme/>
       </div>
-      {/* <OurClients/> */}
       <OurClients/>
       
  <Impactfulldesign/>

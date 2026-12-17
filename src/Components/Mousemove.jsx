@@ -2,8 +2,11 @@
 import { useEffect, useRef } from "react";
 import { Renderer, Transform, Vec3, Color, Polyline } from "ogl";
 
+const DEFAULT_COLORS = ["blue"];
+const DEFAULT_BACKGROUND = [0, 0, 0, 0];
+
 const Mousemove = ({
-  colors = ["blue"],
+  colors = DEFAULT_COLORS,
   baseSpring = 0.12,
   baseFriction = 0.88,
   baseThickness = 25,
@@ -13,22 +16,25 @@ const Mousemove = ({
   enableFade = false,
   enableShaderEffect = false,
   effectAmplitude = 2,
-  backgroundColor = [0, 0, 0, 0],
+  backgroundColor = DEFAULT_BACKGROUND,
 }) => {
   const containerRef = useRef(null);
+
+  // Stable dependency values for array props
+  const colorsKey = colors.join("|");
+  const backgroundKey = backgroundColor.join("|");
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
-    let raf;
+    let rafId = null;
     let disposed = false;
 
-    // Renderer
     const renderer = new Renderer({
-      dpr: Math.min(window.devicePixelRatio || 1, 2),
+      dpr: Math.min(window.devicePixelRatio || 1, 1.5),
       alpha: true,
-      antialias: true,
+      antialias: false,
     });
 
     const gl = renderer.gl;
@@ -50,11 +56,11 @@ const Mousemove = ({
 
     container.appendChild(gl.canvas);
 
-    // Scene
     const scene = new Transform();
     const lines = [];
+    const mouse = new Vec3();
+    const temp = new Vec3();
 
-    // Vertex Shader
     const vertex = `
       precision highp float;
 
@@ -119,7 +125,6 @@ const Mousemove = ({
       }
     `;
 
-    // Fragment Shader
     const fragment = `
       precision highp float;
 
@@ -140,25 +145,7 @@ const Mousemove = ({
       }
     `;
 
-    // Resize
-    const resize = () => {
-      if (disposed) return;
-
-      const width = container.clientWidth;
-      const height = container.clientHeight;
-
-      if (!width || !height) return;
-
-      renderer.setSize(width, height);
-
-      lines.forEach((line) => {
-        line.polyline.resize();
-      });
-    };
-
-    window.addEventListener("resize", resize);
-
-    // Create Cursor Lines
+    // Create lines
     const center = (colors.length - 1) / 2;
 
     colors.forEach((color, index) => {
@@ -171,13 +158,11 @@ const Mousemove = ({
         spring: baseSpring + (Math.random() - 0.5) * 0.02,
         friction: baseFriction,
         mouseVelocity: new Vec3(),
-
         mouseOffset: new Vec3(
           (index - center) * offsetFactor,
           0,
           0
         ),
-
         points,
       };
 
@@ -206,11 +191,44 @@ const Mousemove = ({
       lines.push(line);
     });
 
+    // Render one frame when needed
+    const renderOnce = () => {
+      if (!disposed) {
+        renderer.render({ scene });
+      }
+    };
+
+    // Resize
+    const resize = () => {
+      if (disposed) return;
+
+      const width = container.clientWidth;
+      const height = container.clientHeight;
+
+      if (!width || !height) return;
+
+      renderer.setSize(width, height);
+
+      lines.forEach((line) => {
+        line.polyline.resize();
+      });
+
+      renderOnce();
+    };
+
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(container);
+
     resize();
 
-    // Mouse Tracking
-    const mouse = new Vec3();
+    // Animation scheduler
+    const requestFrame = () => {
+      if (rafId === null && !disposed && !document.hidden) {
+        rafId = requestAnimationFrame(update);
+      }
+    };
 
+    // Mouse tracking
     const updateMouse = (event) => {
       const rect = container.getBoundingClientRect();
 
@@ -224,29 +242,31 @@ const Mousemove = ({
         -y * 2 + 1,
         0
       );
+
+      requestFrame();
     };
 
-    window.addEventListener("mousemove", updateMouse, {
+    window.addEventListener("pointermove", updateMouse, {
       passive: true,
     });
 
-    // Animation
-    const tmp = new Vec3();
-
+    // Animation loop
     const update = (time) => {
-      if (disposed) return;
+      rafId = null;
 
-      raf = requestAnimationFrame(update);
+      if (disposed || document.hidden) return;
+
+      let isMoving = false;
 
       lines.forEach((line) => {
-        tmp
+        temp
           .copy(mouse)
           .add(line.mouseOffset)
           .sub(line.points[0])
           .multiply(line.spring);
 
         line.mouseVelocity
-          .add(tmp)
+          .add(temp)
           .multiply(line.friction);
 
         line.points[0].add(line.mouseVelocity);
@@ -258,39 +278,73 @@ const Mousemove = ({
           );
         }
 
+        // Check whether the trail still needs animation
+        if (line.mouseVelocity.len() > 0.0001) {
+          isMoving = true;
+        }
+
+        for (let i = 1; i < line.points.length; i++) {
+          if (
+            line.points[i].distance(line.points[i - 1]) > 0.0001
+          ) {
+            isMoving = true;
+            break;
+          }
+        }
+
         line.polyline.mesh.program.uniforms.uTime.value =
           time * 0.001;
 
         line.polyline.updateGeometry();
       });
 
-      renderer.render({ scene });
+      renderOnce();
+
+      // Continue only while the trail is moving
+      if (isMoving) {
+        requestFrame();
+      }
     };
 
-    raf = requestAnimationFrame(update);
+    // Pause when browser tab is hidden
+    const handleVisibility = () => {
+      if (document.hidden) {
+        if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibility);
 
     // Cleanup
     return () => {
       disposed = true;
 
-      cancelAnimationFrame(raf);
-
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("mousemove", updateMouse);
-
-      if (gl.canvas.parentNode === container) {
-        container.removeChild(gl.canvas);
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
       }
+
+      window.removeEventListener("pointermove", updateMouse);
+      document.removeEventListener(
+        "visibilitychange",
+        handleVisibility
+      );
+
+      resizeObserver.disconnect();
 
       lines.forEach((line) => {
         line.polyline.mesh.setParent(null);
       });
 
-      renderer.gl.getExtension("WEBGL_lose_context")
-        ?.loseContext();
+      if (gl.canvas.parentNode === container) {
+        container.removeChild(gl.canvas);
+      }
     };
   }, [
-    colors,
+    colorsKey,
+    backgroundKey,
     baseSpring,
     baseFriction,
     baseThickness,
@@ -300,13 +354,13 @@ const Mousemove = ({
     enableFade,
     enableShaderEffect,
     effectAmplitude,
-    backgroundColor,
   ]);
 
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 z-50 pointer-events-none"
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-50 overflow-hidden"
     />
   );
 };
