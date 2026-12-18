@@ -12,19 +12,20 @@ import LandingHero from "./Sections/home/LandingHero.jsx";
 import Dotbackground from "./Components/Dotbackground.jsx";
 import Mousemove from "./Components/Mousemove.jsx";
 import Projects from "./Sections/projects/Projects.jsx";
+import Ourservices from "./Sections/services/OurServices.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <SmoothScrolling>
-      <BrowserRouter>
+    <BrowserRouter>
       <Dotbackground/>
       <div className="relative z-99">
-    <Loader />
-    <Mousemove/>
+    {/* <Loader /> */}
+    {/* <Mousemove/> */}
         <Chilli />
         <Header />
         <App />
-      <Footer/>
+    <Footer/>
       </div>
       </BrowserRouter>
     </SmoothScrolling>

@@ -116,7 +116,7 @@ const Projects = () => {
       {/* 3D Projects Showcase */}
       <div
         ref={canvasSectionRef}
-        className="md:h-150 bg-blue-200 lg:pb-10 2xl:h-screen pb-7 lg:mt-10 mt-10 md:mt-10 md:pb-10 flex items-center justify-center w-full"
+        className="md:h-150 lg:pb-10 2xl:h-screen pb-7 lg:mt-10 mt-10 md:mt-10 md:pb-10 flex items-center justify-center w-full"
       >
         {loadCanvas && (
           <Suspense
