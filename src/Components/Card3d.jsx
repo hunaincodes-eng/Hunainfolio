@@ -1,5 +1,4 @@
 
-import { useMemo } from "react";
 import * as THREE from "three";
 
 const Card3d = ({
@@ -9,21 +8,13 @@ const Card3d = ({
   RADIUS,
   CARD_W,
   CARD_H,
-  scrollspeedref,
   link,
 }) => {
-  // Card angle
   const angle = (index / CARD_TOTAL) * Math.PI * 2;
 
-  // Card position
-  const position = useMemo(() => {
-    const x = RADIUS * Math.sin(angle);
-    const z = RADIUS * Math.cos(angle);
+  const x = RADIUS * Math.sin(angle);
+  const z = RADIUS * Math.cos(angle);
 
-    return [x, 0, z];
-  }, [angle, RADIUS]);
-
-  // Open project
   const handleClick = (event) => {
     event.stopPropagation();
 
@@ -32,19 +23,27 @@ const Card3d = ({
     }
   };
 
+  const handlePointerOver = (event) => {
+    event.stopPropagation();
+
+    if (link) {
+      document.body.style.cursor = "pointer";
+    }
+  };
+
+  const handlePointerOut = () => {
+    document.body.style.cursor = "auto";
+  };
+
   return (
     <mesh
-      position={position}
+      position={[x, 0, z]}
       rotation={[0, angle, 0]}
       onClick={link ? handleClick : undefined}
-      onPointerOver={() => {
-        if (link) document.body.style.cursor = "pointer";
-      }}
-      onPointerOut={() => {
-        document.body.style.cursor = "auto";
-      }}
+      onPointerOver={handlePointerOver}
+      onPointerOut={handlePointerOut}
     >
-      <planeGeometry args={[CARD_W, CARD_H, 1, 1]} />
+      <planeGeometry args={[CARD_W, CARD_H]} />
 
       <meshBasicMaterial
         map={texture}

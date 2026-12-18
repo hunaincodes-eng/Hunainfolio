@@ -68,12 +68,14 @@ const PROJECTS = [
   },
 ];
 
-// Video card poster / fallback image
-const VIDEO_POSTER = "/assets/images/twogoodco.webp";
+// Only image projects
+const IMAGE_PROJECTS = PROJECTS.filter(
+  (project) => project.type === "image"
+);
 
-// Stable image paths
-const TEXTURE_PATHS = PROJECTS.map((project) =>
-  project.type === "video" ? VIDEO_POSTER : project.src
+// Image paths
+const TEXTURE_PATHS = IMAGE_PROJECTS.map(
+  (project) => project.src
 );
 
 const ProjectsShowcase = () => {
@@ -111,22 +113,22 @@ const ProjectsShowcase = () => {
   // Group reference
   const groupRef = useRef(null);
 
-  // Rotation references
+  // Rotation
   const currentRotationRef = useRef(0);
   const targetRotationRef = useRef(0);
 
-  // Scroll references
+  // Scroll speed
   const scrollSpeedRef = useRef(0);
   const targetScrollSpeedRef = useRef(0);
 
-  // Mouse references
+  // Mouse movement
   const mouseMoveRef = useRef({ x: 0, z: 0 });
   const targetMouseMoveRef = useRef({ x: 0, z: 0 });
 
   // Load image textures
   const imageTextures = useTexture(TEXTURE_PATHS);
 
-  // Video texture and video element
+  // Video texture
   const videoTexture = useMemo(() => {
     const video = document.createElement("video");
 
@@ -137,6 +139,7 @@ const ProjectsShowcase = () => {
     video.preload = "none";
 
     const texture = new THREE.VideoTexture(video);
+
     texture.colorSpace = THREE.SRGBColorSpace;
 
     return texture;
@@ -150,19 +153,13 @@ const ProjectsShowcase = () => {
       video.play().catch(() => {});
     };
 
-    const handleError = () => {
-      console.error("Projects carousel video failed to load.");
-    };
-
     video.addEventListener("loadeddata", handleLoadedData);
-    video.addEventListener("error", handleError);
 
     video.src = PROJECTS[0].src;
     video.load();
 
     return () => {
       video.removeEventListener("loadeddata", handleLoadedData);
-      video.removeEventListener("error", handleError);
 
       video.pause();
       video.removeAttribute("src");
@@ -172,7 +169,7 @@ const ProjectsShowcase = () => {
     };
   }, [videoTexture]);
 
-  // Image texture settings
+  // Configure image textures
   useEffect(() => {
     imageTextures.forEach((texture) => {
       texture.colorSpace = THREE.SRGBColorSpace;
@@ -230,10 +227,7 @@ const ProjectsShowcase = () => {
       canvas.removeEventListener("pointermove", handlePointerMove);
       canvas.removeEventListener("pointerup", handlePointerUp);
       canvas.removeEventListener("pointercancel", handlePointerUp);
-      canvas.removeEventListener(
-        "lostpointercapture",
-        handlePointerUp
-      );
+      canvas.removeEventListener("lostpointercapture", handlePointerUp);
 
       if (
         activePointerId !== null &&
@@ -254,7 +248,7 @@ const ProjectsShowcase = () => {
 
     const handleMouseMove = (event) => {
       targetMouseMoveRef.current.x =
-        (event.clientX / window.innerWidth - 0.3) * 1;
+        (event.clientX / window.innerWidth - 0.3);
 
       targetMouseMoveRef.current.z =
         (event.clientY / window.innerHeight - 0.5) * 2;
@@ -275,21 +269,21 @@ const ProjectsShowcase = () => {
 
     const damping = 1 - Math.exp(-4 * delta);
 
-    // Rotation smoothing
+    // Smooth rotation
     currentRotationRef.current = THREE.MathUtils.lerp(
       currentRotationRef.current,
       targetRotationRef.current,
       damping
     );
 
-    // Scroll speed smoothing
+    // Smooth scroll speed
     scrollSpeedRef.current = THREE.MathUtils.lerp(
       scrollSpeedRef.current,
       targetScrollSpeedRef.current,
       damping
     );
 
-    // Mouse smoothing
+    // Smooth mouse movement
     mouseMoveRef.current.x = THREE.MathUtils.lerp(
       mouseMoveRef.current.x,
       targetMouseMoveRef.current.x,
@@ -302,7 +296,7 @@ const ProjectsShowcase = () => {
       damping
     );
 
-    // Apply group rotation
+    // Apply rotation
     groupRef.current.rotation.y = currentRotationRef.current;
 
     groupRef.current.rotation.x =
@@ -311,9 +305,12 @@ const ProjectsShowcase = () => {
     groupRef.current.rotation.z =
       -mouseMoveRef.current.z * 0.05;
 
-    // Frame-rate independent scroll speed decay
+    // Decay scroll speed
     targetScrollSpeedRef.current *= Math.exp(-5 * delta);
   });
+
+  // Render cards
+  let imageIndex = 0;
 
   return (
     <group ref={groupRef}>
@@ -321,7 +318,7 @@ const ProjectsShowcase = () => {
         const texture =
           project.type === "video"
             ? videoTexture
-            : imageTextures[index];
+            : imageTextures[imageIndex++];
 
         return (
           <Card3d
