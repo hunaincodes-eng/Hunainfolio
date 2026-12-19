@@ -19,38 +19,30 @@ const Chilli = () => {
     if (!section || !animation) return;
 
     const ctx = gsap.context(() => {
-      // Initial state
-      gsap.set(section, {
-        autoAlpha: 0,
-      });
+      gsap.set(section, { autoAlpha: 0 });
 
       gsap.set(animation, {
         xPercent: 120,
         rotation: 0,
       });
 
-      // Entrance animation
-      const entrance = gsap.timeline({
-        delay: 2,
-      });
+      const entrance = gsap.timeline({ delay: 2 });
 
-      entrance.to(section, {
-        autoAlpha: 1,
-        duration: 0.5,
-        ease: "power2.out",
-      });
+      entrance
+        .to(section, {
+          autoAlpha: 1,
+          duration: 0.5,
+        })
+        .to(
+          animation,
+          {
+            xPercent: 0,
+            duration: 3,
+            ease: "power2.out",
+          },
+          "<"
+        );
 
-      entrance.to(
-        animation,
-        {
-          xPercent: 0,
-          duration: 3,
-          ease: "power2.out",
-        },
-        "<"
-      );
-
-      // Scroll animation
       gsap.timeline({
         scrollTrigger: {
           trigger: document.documentElement,
@@ -62,7 +54,6 @@ const Chilli = () => {
       })
         .to(animation, {
           xPercent: -120,
-          rotation: 0,
           ease: "none",
         })
         .to(animation, {
@@ -77,8 +68,6 @@ const Chilli = () => {
 
       if (video) {
         video.pause();
-        video.removeAttribute("src");
-        video.load();
       }
     };
   }, []);
@@ -89,10 +78,7 @@ const Chilli = () => {
       aria-hidden="true"
       className="pointer-events-none fixed bottom-0 right-0 z-[9999] flex h-[25vh] w-[7%] items-end justify-end overflow-visible opacity-0 sm:w-[10%] md:h-[20vh] md:w-[14%]"
     >
-      <div
-        ref={animationRef}
-        className="h-full w-full"
-      >
+      <div ref={animationRef} className="h-full w-full">
         <video
           ref={videoRef}
           src={chilliwaling}

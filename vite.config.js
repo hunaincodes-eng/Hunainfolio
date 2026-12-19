@@ -13,28 +13,5 @@ export default defineConfig({
 
   build: {
     sourcemap: false,
-
-    rollupOptions: {
-      output: {
-        manualChunks(id) {
-          if (!id.includes('node_modules')) return
-
-          if (
-            id.includes('@react-three/') ||
-            id.includes('/three/')
-          ) {
-            return 'three-vendor'
-          }
-
-          if (id.includes('gsap')) {
-            return 'gsap'
-          }
-
-          if (id.includes('framer-motion')) {
-            return 'framer-motion'
-          }
-        },
-      },
-    },
   },
 })

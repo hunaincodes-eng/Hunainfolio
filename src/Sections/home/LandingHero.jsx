@@ -1,49 +1,42 @@
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 const LandingHero = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const modelRef = useRef(null);
+  const [modelReady, setModelReady] = useState(false);
 
-  // Load 3D viewer only when the model area approaches viewport
   useEffect(() => {
-    const element = modelRef.current;
+    let timer;
 
-    if (!element) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      {
-        threshold: 0.1,
-        rootMargin: "200px",
+    const loadModel = async () => {
+      try {
+        await import("@google/model-viewer");
+        setModelReady(true);
+      } catch (error) {
+        console.error("Model viewer loading failed:", error);
       }
-    );
+    };
 
-    observer.observe(element);
+    const scheduleLoad = () => {
+      timer = setTimeout(loadModel, 2500);
+    };
 
-    return () => observer.disconnect();
+    if (document.readyState === "complete") {
+      scheduleLoad();
+    } else {
+      window.addEventListener("load", scheduleLoad, { once: true });
+    }
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("load", scheduleLoad);
+    };
   }, []);
-
-  // Dynamically load Google Model Viewer
-  useEffect(() => {
-    if (!isVisible) return;
-
-    import("@google/model-viewer").catch((error) => {
-      console.error("Model viewer loading failed:", error);
-    });
-  }, [isVisible]);
 
   return (
     <div className="min-h-full lg:mb-3 mb-15 w-full flex items-center justify-start flex-col">
 
       <div className="h-full w-full gap-1 flex items-center justify-start flex-col">
-
         <h1 className="Fontspring uppercase lg:text-5xl xl:text-6xl text-4xl md:text-6xl 2xl:text-7xl">
           Hi I’am Muhammad Hunain
         </h1>
@@ -51,11 +44,9 @@ const LandingHero = () => {
         <h4 className="ActayCondensed lg:text-2xl xl:text-[1.6vw] text-sm md:text-2xl">
           Your product hunain and developer partner!
         </h4>
-
       </div>
 
       <div className="h-full lg:mt-4 xl:mt-0 mt-15 md:mt-14 w-full">
-
         <div className="Akrobat h-full w-full relative flex gap-20">
 
           {[
@@ -79,13 +70,9 @@ const LandingHero = () => {
           ))}
 
           <div className="h-full flex items-center justify-center z-1 absolute top-0 left-0 w-full">
+            <div className="Modelview w-full flex justify-center h-50 md:h-84 lg:h-100 xl:h-98 2xl:h-107">
 
-            <div
-              className="Modelview w-full flex justify-center h-50 md:h-84 lg:h-100 xl:h-98 2xl:h-107"
-              ref={modelRef}
-            >
-
-              {isVisible && (
+              {modelReady && (
                 <model-viewer
                   src="/model/cube.glb"
                   alt="3D Cube"
@@ -98,7 +85,6 @@ const LandingHero = () => {
               )}
 
             </div>
-
           </div>
 
         </div>

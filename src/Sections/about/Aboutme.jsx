@@ -93,12 +93,16 @@ const Aboutme = () => {
       );
     }, sectionRef);
 
-return () => {
-  mm.revert();
-  ctx.revert();
-};  }, []);
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
+  }, []);
   return (
-    <div ref={sectionRef} className="lg:pb-6 xl:pb-24 pb-20   text-white w-full">
+    <div
+      ref={sectionRef}
+      className="lg:pb-6 xl:pb-24 pb-20   text-white w-full"
+    >
       <div className="h-full w-full">
         <div className="relative flex items-center justify-center flex-col w-full  ">
           <h2

@@ -17,6 +17,9 @@ const ProjectsCanvas = lazy(() =>
   Promise.all([
     import("@react-three/fiber"),
     import("../projects/ProjectsShowcase"),
+
+    
+
   ]).then(([{ Canvas }, { default: ProjectsShowcase }]) => ({
     default: ({ isMobile, isTablet }) => (
       <Canvas
