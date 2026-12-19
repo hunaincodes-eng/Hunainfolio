@@ -9,6 +9,7 @@ const Card3d = ({
   CARD_W,
   CARD_H,
   link,
+  
 }) => {
   const angle = (index / CARD_TOTAL) * Math.PI * 2;
 

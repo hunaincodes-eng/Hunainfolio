@@ -17,7 +17,7 @@ createRoot(document.getElementById("root")).render(
     <BrowserRouter>
       <Dotbackground/>
       <div className="relative z-99">
-    <Loader />
+    {/* <Loader /> */}
     <Mousemove/>
         <Chilli />
         <Header />
