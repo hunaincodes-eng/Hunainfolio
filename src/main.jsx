@@ -18,12 +18,15 @@ createRoot(document.getElementById("root")).render(
     <BrowserRouter>
       <Dotbackground/>
       <div className="relative z-99">
-    {/* <Loader /> */}
+    <Loader />
     {/* <Mousemove/> */}
         {/* <Chilli /> */}
         {/* <Header /> */}
         {/* <App /> */}
+    <div className="h-screen w-full bg-red-500"></div>
         <Aboutus />
+    <div className="h-screen w-full bg-red-500"></div>
+
     <Footer/>
       </div>
       </BrowserRouter>
