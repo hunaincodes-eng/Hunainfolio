@@ -1,7 +1,6 @@
 
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-
 const LandingHero = () => {
   const [modelReady, setModelReady] = useState(false);
 
