@@ -18,7 +18,7 @@ const Aboutme = () => {
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top +=14%",
-          end: "+=500%",
+          end: "+=700%",
           scrub: true,
           pin: true,
         },
@@ -76,7 +76,6 @@ const Aboutme = () => {
             scale: 0.4,
             y: -135,
             ease: "power2.out",
-            backgroundColor: "orange",
           },
           0,
         );
@@ -101,7 +100,7 @@ const Aboutme = () => {
   return (
     <div
       ref={sectionRef}
-      className="lg:pb-6 xl:pb-24 pb-20   text-white w-full"
+      className="lg:pb-30  h-full xl:pb-24 pb-20 text-white w-full"
     >
       <div className="h-full w-full">
         <div className="relative flex items-center justify-center flex-col w-full  ">
@@ -138,7 +137,7 @@ const Aboutme = () => {
           </h4>
           <div
             ref={paraRef}
-            className="h-fit flex items-center justify-start text-center lg:px-12 px-1 xl:px-12 md:px-8 absolute lg:top-60 xl:top-65 md:top-50 top-23 left-0 w-full opacity-0"
+            className=" flex items-center justify-start text-center lg:px-12 px-1 xl:px-12 md:px-8 absolute lg:top-60 xl:top-65 md:top-50 top-23 left-0 w-full opacity-0"
           >
             <h4 className="actay lg:text-[1.6vw] md:text-sm xl:text-1xl text-[2.3vw] 2xl:text-2xl">
               Hi! I'm Muhammad Hunain, a Web Designer and Web Developer from

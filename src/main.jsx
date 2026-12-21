@@ -10,6 +10,7 @@ import Header from "./Components/Header.jsx";
 import Loader from "./Components/Loader.jsx";
 import Dotbackground from "./Components/Dotbackground.jsx";
 import Mousemove from "./Components/Mousemove.jsx";
+import Aboutus from "./Sections/about/Aboutus.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -18,10 +19,11 @@ createRoot(document.getElementById("root")).render(
       <Dotbackground/>
       <div className="relative z-99">
     {/* <Loader /> */}
-    <Mousemove/>
-        <Chilli />
-        <Header />
-        <App />
+    {/* <Mousemove/> */}
+        {/* <Chilli /> */}
+        {/* <Header /> */}
+        {/* <App /> */}
+        <Aboutus />
     <Footer/>
       </div>
       </BrowserRouter>
