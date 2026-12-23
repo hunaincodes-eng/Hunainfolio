@@ -28,7 +28,7 @@ const TechStack = () => {
     >
       <h2
         id="stack-title"
-        className="Satoshi font-medium lg:text-[3vw] md:text-[6vw] text-3xl text-[#242627] mb-6"
+        className="actay font-medium lg:text-[3vw] md:text-[6vw] text-3xl text-[#242627] mb-6"
       >
         <Textanimation text="My Skills" />
       </h2>

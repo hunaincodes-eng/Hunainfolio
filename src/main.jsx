@@ -11,6 +11,10 @@ import Loader from "./Components/Loader.jsx";
 import Dotbackground from "./Components/Dotbackground.jsx";
 import Mousemove from "./Components/Mousemove.jsx";
 import Aboutus from "./Sections/about/Aboutus.jsx";
+import OurClients from "./Sections/about/OurClients.jsx";
+import Impactfulldesign from "./Sections/about/ImpactfulDesign.jsx";
+import Ourservices from "./Sections/services/OurServices.jsx";
+// import Aboutme from "./Sections/about/Aboutme.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -19,13 +23,10 @@ createRoot(document.getElementById("root")).render(
       <Dotbackground/>
       <div className="relative z-99">
     <Loader />
-    {/* <Mousemove/> */}
-        {/* <Chilli /> */}
-        {/* <Header /> */}
-        {/* <App /> */}
-    <div className="h-screen w-full bg-red-500"></div>
-        <Aboutus />
-    <div className="h-screen w-full bg-red-500"></div>
+    <Mousemove/>
+        <Chilli />
+        <Header />
+        <App />
 
     <Footer/>
       </div>
