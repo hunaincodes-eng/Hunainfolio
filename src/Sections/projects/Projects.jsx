@@ -89,7 +89,7 @@ const Projects = () => {
   return (
     <section
       id="project"
-      aria-label="Portfolio projects and work collection"
+      aria-label="Portfolio projects bg-red-500 and work collection"
       className="w-full mt-10 lg:mb-0 "
     >
       {/* Heading */}

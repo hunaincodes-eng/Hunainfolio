@@ -17,7 +17,7 @@ const LandingHero = () => {
     };
 
     const scheduleLoad = () => {
-      timer = setTimeout(loadModel, 2500);
+      timer = setTimeout(loadModel, 900);
     };
 
     if (document.readyState === "complete") {
@@ -62,8 +62,7 @@ const LandingHero = () => {
                 ease: "linear",
                 repeat: Infinity,
                 duration: 90,
-              }}
-            >
+              }}>
               <h1>{elem}</h1>
             </motion.div>
           ))}
@@ -71,18 +70,20 @@ const LandingHero = () => {
           <div className="h-full flex items-center justify-center z-1 absolute top-0 left-0 w-full">
             <div className="Modelview w-full flex justify-center h-50 md:h-84 lg:h-100 xl:h-98 2xl:h-107">
 
-              {modelReady && (
-                <model-viewer
-                  src="/model/cube.glb"
-                  alt="3D Cube"
-                  className="lg:w-100 lg:h-100 xl:w-98 xl:h-98 w-80 h-50 md:w-84 md:h-84 2xl:w-107 2xl:h-107"
-                  auto-rotate
-                  camera-controls
-                  disable-zoom
-                  loading="lazy"
-                />
-              )}
-
+              <model-viewer
+    src="/model/cube.glb"
+    alt="3D Cube"
+    loading="eager"
+    reveal="auto"
+    auto-rotate
+    camera-controls
+    disable-zoom
+    className={`cursor-pointer w-full h-full transition-all duration-1000 ease-in-out ${
+      modelReady
+        ? "opacity-100 scale-100"
+        : "opacity-0 scale-90"
+    }`}
+  />  
             </div>
           </div>
 

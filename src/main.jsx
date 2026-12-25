@@ -14,7 +14,7 @@ import Aboutus from "./Sections/about/Aboutus.jsx";
 import OurClients from "./Sections/about/OurClients.jsx";
 import Impactfulldesign from "./Sections/about/ImpactfulDesign.jsx";
 import Ourservices from "./Sections/services/OurServices.jsx";
-// import Aboutme from "./Sections/about/Aboutme.jsx";
+import Projects from "./Sections/projects/Projects.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -23,10 +23,11 @@ createRoot(document.getElementById("root")).render(
       <Dotbackground/>
       <div className="relative z-99">
     <Loader />
-    <Mousemove/>
-        <Chilli />
+    {/* <Mousemove/> */}
+        {/* <Chilli /> */}
         <Header />
         <App />
+
 
     <Footer/>
       </div>
