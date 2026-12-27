@@ -9,7 +9,6 @@ const Card3d = ({
   CARD_W,
   CARD_H,
   link,
-  
 }) => {
   const angle = (index / CARD_TOTAL) * Math.PI * 2;
 
@@ -47,7 +46,8 @@ const Card3d = ({
       <planeGeometry args={[CARD_W, CARD_H]} />
 
       <meshBasicMaterial
-        map={texture}
+        map={texture || null}
+        color={texture ? "#ffffff" : "#292929"}
         side={THREE.DoubleSide}
         toneMapped={false}
       />

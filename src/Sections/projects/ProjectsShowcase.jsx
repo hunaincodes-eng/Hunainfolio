@@ -1,11 +1,20 @@
 
-import { useEffect, useMemo, useRef } from "react";
+import {
+  Suspense,
+  useEffect,
+  useMemo,
+  useRef,
+} from "react";
+
 import * as THREE from "three";
-import { useFrame, useThree } from "@react-three/fiber";
+import {
+  useFrame,
+  useThree,
+} from "@react-three/fiber";
 import { useTexture } from "@react-three/drei";
+
 import Card3d from "../../Components/Card3d";
 
-// Projects data
 const PROJECTS = [
   {
     type: "video",
@@ -68,20 +77,21 @@ const PROJECTS = [
   },
 ];
 
-// Only image projects
-const IMAGE_PROJECTS = PROJECTS.filter(
-  (project) => project.type === "image"
-);
+// Each image loads independently.
+const ImageProjectCard = (props) => {
+  const texture = useTexture(props.src);
 
-// Image paths
-const TEXTURE_PATHS = IMAGE_PROJECTS.map(
-  (project) => project.src
-);
+  useEffect(() => {
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.needsUpdate = true;
+  }, [texture]);
+
+  return <Card3d {...props} texture={texture} />;
+};
 
 const ProjectsShowcase = () => {
   const { size, gl } = useThree();
 
-  // Responsive settings
   const isMobile = size.width < 768;
   const isTablet = size.width >= 768 && size.width < 1024;
   const isExtraLarge = size.width >= 1536;
@@ -100,8 +110,6 @@ const ProjectsShowcase = () => {
       ? 1.9
       : 2.2;
 
-  const CARD_TOTAL = PROJECTS.length;
-
   const RADIUS = isMobile
     ? 4.3
     : isTablet
@@ -110,23 +118,18 @@ const ProjectsShowcase = () => {
         ? 4.4
         : 4.3;
 
-  // Group reference
+  const CARD_TOTAL = PROJECTS.length;
+
   const groupRef = useRef(null);
 
-  // Rotation
   const currentRotationRef = useRef(0);
   const targetRotationRef = useRef(0);
 
-  // Scroll speed
   const scrollSpeedRef = useRef(0);
   const targetScrollSpeedRef = useRef(0);
 
-  // Mouse movement
   const mouseMoveRef = useRef({ x: 0, z: 0 });
   const targetMouseMoveRef = useRef({ x: 0, z: 0 });
-
-  // Load image textures
-  const imageTextures = useTexture(TEXTURE_PATHS);
 
   // Video texture
   const videoTexture = useMemo(() => {
@@ -139,13 +142,11 @@ const ProjectsShowcase = () => {
     video.preload = "none";
 
     const texture = new THREE.VideoTexture(video);
-
     texture.colorSpace = THREE.SRGBColorSpace;
 
     return texture;
   }, []);
 
-  // Video lifecycle
   useEffect(() => {
     const video = videoTexture.image;
 
@@ -169,15 +170,7 @@ const ProjectsShowcase = () => {
     };
   }, [videoTexture]);
 
-  // Configure image textures
-  useEffect(() => {
-    imageTextures.forEach((texture) => {
-      texture.colorSpace = THREE.SRGBColorSpace;
-      texture.needsUpdate = true;
-    });
-  }, [imageTextures]);
-
-  // Pointer drag interaction
+  // Drag interaction
   useEffect(() => {
     const canvas = gl.domElement;
 
@@ -197,7 +190,6 @@ const ProjectsShowcase = () => {
       if (!isDragging) return;
 
       const deltaX = event.clientX - previousX;
-
       previousX = event.clientX;
 
       targetRotationRef.current += deltaX * 0.01;
@@ -208,9 +200,7 @@ const ProjectsShowcase = () => {
       if (
         activePointerId !== null &&
         event.pointerId !== activePointerId
-      ) {
-        return;
-      }
+      ) return;
 
       isDragging = false;
       activePointerId = null;
@@ -248,7 +238,7 @@ const ProjectsShowcase = () => {
 
     const handleMouseMove = (event) => {
       targetMouseMoveRef.current.x =
-        (event.clientX / window.innerWidth - 0.3);
+        event.clientX / window.innerWidth - 0.3;
 
       targetMouseMoveRef.current.z =
         (event.clientY / window.innerHeight - 0.5) * 2;
@@ -263,27 +253,24 @@ const ProjectsShowcase = () => {
     };
   }, [size.width]);
 
-  // Animation loop
+  // Animation
   useFrame((state, delta) => {
     if (!groupRef.current) return;
 
     const damping = 1 - Math.exp(-4 * delta);
 
-    // Smooth rotation
     currentRotationRef.current = THREE.MathUtils.lerp(
       currentRotationRef.current,
       targetRotationRef.current,
       damping
     );
 
-    // Smooth scroll speed
     scrollSpeedRef.current = THREE.MathUtils.lerp(
       scrollSpeedRef.current,
       targetScrollSpeedRef.current,
       damping
     );
 
-    // Smooth mouse movement
     mouseMoveRef.current.x = THREE.MathUtils.lerp(
       mouseMoveRef.current.x,
       targetMouseMoveRef.current.x,
@@ -296,42 +283,45 @@ const ProjectsShowcase = () => {
       damping
     );
 
-    // Apply rotation
     groupRef.current.rotation.y = currentRotationRef.current;
+    groupRef.current.rotation.x = -mouseMoveRef.current.x * 0.3;
+    groupRef.current.rotation.z = -mouseMoveRef.current.z * 0.05;
 
-    groupRef.current.rotation.x =
-      -mouseMoveRef.current.x * 0.3;
-
-    groupRef.current.rotation.z =
-      -mouseMoveRef.current.z * 0.05;
-
-    // Decay scroll speed
     targetScrollSpeedRef.current *= Math.exp(-5 * delta);
   });
-
-  // Render cards
-  let imageIndex = 0;
 
   return (
     <group ref={groupRef}>
       {PROJECTS.map((project, index) => {
-        const texture =
-          project.type === "video"
-            ? videoTexture
-            : imageTextures[imageIndex++];
+        const cardProps = {
+          key: project.src,
+          index,
+          CARD_TOTAL,
+          RADIUS,
+          CARD_W,
+          CARD_H,
+          link: project.link,
+        };
+
+        if (project.type === "video") {
+          return (
+            <Card3d
+              {...cardProps}
+              texture={videoTexture}
+            />
+          );
+        }
 
         return (
-          <Card3d
+          <Suspense
             key={project.src}
-            texture={texture}
-            index={index}
-            CARD_TOTAL={CARD_TOTAL}
-            RADIUS={RADIUS}
-            scrollspeedref={scrollSpeedRef}
-            CARD_W={CARD_W}
-            CARD_H={CARD_H}
-            link={project.link}
-          />
+            fallback={<Card3d {...cardProps} texture={null} />}
+          >
+            <ImageProjectCard
+              {...cardProps}
+              src={project.src}
+            />
+          </Suspense>
         );
       })}
     </group>

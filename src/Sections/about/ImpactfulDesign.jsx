@@ -25,7 +25,7 @@ const Impactfulldesign = () => {
     w-100
     sm:w-56
     md:w-200
-    lg:w-125
+    lg:w-170
     xl:w-170
     h-auto
   "

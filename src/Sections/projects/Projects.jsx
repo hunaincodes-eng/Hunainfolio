@@ -13,13 +13,11 @@ import Faqs from "../../Components/Ui/Common/Faqs";
 import Textanimation from "../../Components/Ui/Textaniamtion";
 
 // Lazy load Three.js Canvas and Projects Showcase
+
 const ProjectsCanvas = lazy(() =>
   Promise.all([
     import("@react-three/fiber"),
     import("../projects/ProjectsShowcase"),
-
-    
-
   ]).then(([{ Canvas }, { default: ProjectsShowcase }]) => ({
     default: ({ isMobile, isTablet }) => (
       <Canvas
@@ -28,6 +26,11 @@ const ProjectsCanvas = lazy(() =>
           position: [0, 0, 9],
           fov: isMobile ? 25 : isTablet ? 25 : 40,
         }}
+        gl={{
+          powerPreference: "high-performance",
+          antialias: !isMobile,
+          alpha: true,
+        }}
       >
         <ProjectsShowcase />
       </Canvas>
@@ -35,8 +38,9 @@ const ProjectsCanvas = lazy(() =>
   }))
 );
 
+
 const Projects = () => {
-  const [loadCanvas, setLoadCanvas] = useState(false);
+  const [loadCanvas, setLoadCanvas] = useState(true);
 
   const [screenWidth, setScreenWidth] = useState(1024);
 
@@ -63,28 +67,28 @@ const Projects = () => {
     screenWidth >= 768 && screenWidth < 1024;
 
   // Load Canvas near viewport
-  useEffect(() => {
-    const section = canvasSectionRef.current;
+  // useEffect(() => {
+  //   const section = canvasSectionRef.current;
 
-    if (!section || loadCanvas) return;
+  //   if (!section || loadCanvas) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setLoadCanvas(true);
-          observer.disconnect();
-        }
-      },
-      {
-        rootMargin: "500px 0px",
-        threshold: 0,
-      }
-    );
+  //   const observer = new IntersectionObserver(
+  //     ([entry]) => {
+  //       if (entry.isIntersecting) {
+  //         setLoadCanvas(true);
+  //         observer.disconnect();
+  //       }
+  //     },
+  //     {
+  //       rootMargin: "900px 0px",
+  //       threshold: 0,
+  //     }
+  //   );
 
-    observer.observe(section);
+  //   observer.observe(section);
 
-    return () => observer.disconnect();
-  }, [loadCanvas]);
+  //   return () => observer.disconnect();
+  // }, [loadCanvas]);
 
   return (
     <section
@@ -117,27 +121,41 @@ const Projects = () => {
       </div>
 
       {/* 3D Projects Showcase */}
-      <div
-        ref={canvasSectionRef}
-        className="md:h-150 lg:pb-10 2xl:h-screen pb-7 lg:mt-10 mt-10 md:mt-10 md:pb-10 flex items-center justify-center w-full"
-      >
-        {loadCanvas && (
-          <Suspense
-            fallback={
-              <div
-                className="w-full h-full"
-                aria-label="Loading 3D projects"
-                role="status"
-              />
-            }
-          >
-            <ProjectsCanvas
-              isMobile={isMobile}
-              isTablet={isTablet}
-            />
-          </Suspense>
-        )}
+    
+<div
+  ref={canvasSectionRef}
+  className="relative w-full h-[380px] sm:h-[460px] md:h-[600px] lg:h-[650px] 2xl:h-screen lg:mt-10 mt-10 flex items-center justify-center overflow-hidden"
+>
+  {!loadCanvas && (
+    <div
+      className="absolute inset-0 flex items-center justify-center"
+      role="status"
+    >
+      <div className="text-center">
+        <div className="w-10 h-10 border-2 border-gray-300 border-t-gray-800 rounded-full animate-spin mx-auto mb-4" />
+        <p className="text-sm text-gray-500">
+          Preparing projects...
+        </p>
       </div>
+    </div>
+  )}
+
+  {loadCanvas && (
+    <Suspense
+      fallback={
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="w-10 h-10 border-2 border-gray-300 border-t-gray-800 rounded-full animate-spin" />
+        </div>
+      }
+    >
+      <ProjectsCanvas
+        isMobile={isMobile}
+        isTablet={isTablet}
+      />
+    </Suspense>
+  )}
+</div>
+
 
       <MoreProofsSection />
 

@@ -17,7 +17,7 @@ const LandingHero = () => {
     };
 
     const scheduleLoad = () => {
-      timer = setTimeout(loadModel, 900);
+      timer = setTimeout(loadModel, 300);
     };
 
     if (document.readyState === "complete") {
